@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, My Life — A Birthday Wish for Smruti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff9f6;
+      --bg-blush: #fdece8;
+      --rose-deep: #9e2a47;
+      --rose-mid: #c84b68;
+      --rose-soft: #f6ccd5;
+      --gold: #c99649;
+      --gold-light: #f3dfb9;
+      --ink: #2c1820;
+      --ink-muted: #6b4c57;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --shadow-soft: 0 18px 45px rgba(158, 42, 71, 0.12);
+      --shadow-card: 0 10px 30px rgba(44, 24, 32, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #ffe6eb 0%, transparent 45%),
+                  radial-gradient(circle at 85% 30%, #fff0dc 0%, transparent 50%),
+                  linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-blush) 50%, var(--bg-cream) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Floating Background Hearts */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(200, 75, 104, 0.16);
+      font-size: 18px;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Welcome Splash Overlay */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at center, #fff5f7 0%, #f9dce3 60%, #f2c4cf 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .welcome-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(201, 150, 73, 0.45);
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(158, 42, 71, 0.08);
+    }
+
+    .welcome-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.5rem, 8vw, 4.2rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .welcome-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.8rem, 5.5vw, 2.6rem);
+      color: var(--gold);
+      margin-bottom: 30px;
+    }
+
+    .open-wish-btn {
+      background: linear-gradient(135deg, var(--rose-deep) 0%, var(--rose-mid) 100%);
+      color: #fff;
+      border: none;
+      padding: 16px 34px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(158, 42, 71, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      animation: pulseGlow 2.2s infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .open-wish-btn:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 12px 28px rgba(158, 42, 71, 0.35), 0 0 0 0 rgba(200, 75, 104, 0.45);
+      }
+      50% {
+        box-shadow: 0 14px 34px rgba(158, 42, 71, 0.45), 0 0 0 14px rgba(200, 75, 104, 0);
+      }
+    }
+
+    /* Main Layout */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 18px 80px;
+    }
+
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 5.5vw, 2.75rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.15;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 20px 12px 10px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(201, 150, 73, 0.45);
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 16px rgba(158, 42, 71, 0.06);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.65rem, 8.5vw, 4.4rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.85rem, 6vw, 2.7rem);
+      color: var(--gold);
+      margin-bottom: 26px;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      max-width: 340px;
+      margin: 0 auto 22px;
+      background: #fff;
+      padding: 12px 12px 38px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(201, 150, 73, 0.35);
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s ease;
+    }
+
+    .hero-photo-frame:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: #f9e4e8;
+    }
+
+    .hero-photo-caption {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.55rem;
+      color: var(--rose-deep);
+      margin-top: 10px;
+    }
+
+    .hero-intro {
+      max-width: 560px;
+      margin: 0 auto;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    /* Timeline Section */
+    .timeline {
+      position: relative;
+      max-width: 620px;
+      margin: 0 auto;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      background: linear-gradient(180deg, var(--rose-mid), var(--gold), var(--rose-deep));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(201, 150, 73, 0.28);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(4px);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -29px;
+      top: 20px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--rose-deep);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px rgba(200, 75, 104, 0.25);
+    }
+
+    .timeline-date {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      background: var(--rose-soft);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .timeline-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Polaroid Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 26px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(201, 150, 73, 0.22);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .polaroid:nth-child(odd) {
+      transform: rotate(-1.4deg);
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(1.4deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-5px) scale(1.02);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #f9e4e8;
+    }
+
+    .polaroid-caption {
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 10px;
+    }
+
+    /* Interactive Cake Question Card */
+    .cake-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(201, 150, 73, 0.4);
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .cake-emoji {
+      font-size: 2.6rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .cake-question {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 5vw, 2.15rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 6px;
+    }
+
+    .cake-sub {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .cake-arena {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(135deg, #fff5f7 0%, #fffaf0 100%);
+      border: 1px dashed rgba(200, 75, 104, 0.35);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose-mid));
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(158, 42, 71, 0.28);
+      z-index: 2;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-yes:active {
+      transform: scale(0.95);
+    }
+
+    .btn-no {
+      background: #fff;
+      color: var(--ink-muted);
+      border: 1.5px solid rgba(107, 76, 87, 0.35);
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 3;
+      white-space: nowrap;
+      transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.2s ease,
+                  color 0.2s ease;
+      user-select: none;
+    }
+
+    .cake-response {
+      margin-top: 14px;
+      font-weight: 600;
+      color: var(--rose-deep);
+      font-size: 1rem;
+      min-height: 24px;
+    }
+
+    /* Wax-Sealed Envelope & Gujarati Letter */
+    .envelope-wrapper {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .sealed-box {
+      background: linear-gradient(145deg, #fff3f6 0%, #fde4ea 100%);
+      border: 2px solid rgba(201, 150, 73, 0.45);
+      border-radius: 22px;
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .sealed-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .wax-seal {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #d94364, #8b1c36);
+      border: 4px solid #b52b4b;
+      box-shadow: 0 10px 25px rgba(139, 28, 54, 0.42), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      color: #ffe8ec;
+      animation: sealBeat 2s infinite;
+    }
+
+    @keyframes sealBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .sealed-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 6px;
+    }
+
+    .sealed-hint {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Unlocked Letter Paper */
+    .letter-paper {
+      display: none;
+      background: linear-gradient(180deg, #fffdf9 0%, #fff8f0 100%);
+      border: 1.5px solid rgba(201, 150, 73, 0.5);
+      border-radius: 20px;
+      padding: 32px 22px;
+      box-shadow: var(--shadow-soft);
+      animation: unfoldLetter 0.7s ease forwards;
+    }
+
+    .letter-paper.unlocked {
+      display: block;
+    }
+
+    @keyframes unfoldLetter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (min-width: 600px) {
+      .letter-paper {
+        padding: 44px 40px;
+      }
+    }
+
+    .gujarati-letter {
+      font-family: 'Noto Serif Gujarati', serif;
+      font-size: 1.08rem;
+      line-height: 1.95;
+      color: #2c1820;
+    }
+
+    .gujarati-letter .salutation {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 14px;
+    }
+
+    .gujarati-letter p {
+      margin-bottom: 16px;
+    }
+
+    .gujarati-poem {
+      background: rgba(253, 236, 232, 0.75);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 14px 14px 0;
+      padding: 16px 18px;
+      margin: 22px 0;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--rose-deep);
+    }
+
+    .gujarati-signoff {
+      margin-top: 22px;
+      font-weight: 600;
+    }
+
+    .gujarati-signoff strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--rose-deep);
+      margin-top: 2px;
+    }
+
+    /* Mystery Gift Button */
+    .gift-section {
+      text-align: center;
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px dashed rgba(201, 150, 73, 0.45);
+    }
+
+    .mystery-gift-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #c99649 0%, #e0b366 50%, #b88235 100%);
+      color: #fff;
+      border: none;
+      padding: 16px 28px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(184, 130, 53, 0.36);
+      transition: transform 0.2s ease;
+    }
+
+    .mystery-gift-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: shimmerSweep 2.6s infinite;
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -60%; }
+      60%, 100% { left: 130%; }
+    }
+
+    .mystery-gift-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Modals (PIN, Gift, Lightbox) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(34, 15, 22, 0.68);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      border: 1.5px solid rgba(201, 150, 73, 0.4);
+      position: relative;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 6px;
+    }
+
+    .modal-sub {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    /* PIN Dots & Keypad */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--rose-mid);
+      background: transparent;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--rose-deep);
+      transform: scale(1.15);
+    }
+
+    .pin-dots.shake {
+      animation: shakeX 0.4s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .pin-error {
+      font-size: 0.84rem;
+      color: #c82333;
+      min-height: 20px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 260px;
+      margin: 0 auto 14px;
+    }
+
+    .key-btn {
+      background: #fff5f7;
+      border: 1px solid rgba(200, 75, 104, 0.25);
+      border-radius: 14px;
+      padding: 14px 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .key-btn:active {
+      background: var(--rose-soft);
+      transform: scale(0.94);
+    }
+
+    .key-btn.action {
+      font-size: 0.9rem;
+      color: var(--rose-deep);
+    }
+
+    .modal-close-link {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* Lightbox */
+    .lightbox-content {
+      max-width: 92vw;
+      max-height: 88vh;
+      text-align: center;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      border: 4px solid #fff;
+    }
+
+    .lightbox-caption {
+      color: #fff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      padding-top: 12px;
+    }
+
+    footer span {
+      color: var(--rose-deep);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts Background -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- Celebration Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Welcome Splash Screen -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-badge">✦ A Birthday Wish for Smruti ✦</div>
+    <h1 class="welcome-title">Happy Birthday,<br />My Life</h1>
+    <div class="welcome-script">Made with all my love, just for you</div>
+    <button class="open-wish-btn" id="openWishBtn">
+      <span>Tap to Open Your Surprise</span>
+      <span>❤️</span>
+    </button>
+  </div>
+
+  <!-- Main Webpage Content -->
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">✦ A Birthday Wish for Smruti ✦</div>
+      <h1>Happy Birthday, My Life</h1>
+      <div class="hero-subtitle">To my gorgeous fiancée, Smruti &amp; forever</div>
+
+      <div class="hero-photo-frame">
+        <img src="1000179121.jpg" alt="Smruti smiling" />
+        <div class="hero-photo-caption">My favorite smile in the world ✨</div>
+      </div>
+
+      <p class="hero-intro">
+        Every single day since you walked into my life has felt brighter, warmer, and fuller. Here is a little corner of the internet dedicated to us, our favorite memories, and the most special person in my world.
+      </p>
+    </section>
+
+    <!-- Our Story Timeline -->
+    <section>
+      <div class="section-header">
+        <div class="section-tag">Every Date Leads to Forever</div>
+        <h2 class="section-title">Our Little Love Story</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">23 July</div>
+          <div class="timeline-title">Our Very First Talk 💬</div>
+          <div class="timeline-desc">The conversation that started everything—effortless, warm, and the beginning of my favorite chapter.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">27 July</div>
+          <div class="timeline-title">First Video Call 📱</div>
+          <div class="timeline-desc">Seeing your smile live for the first time and realizing how naturally everything clicked between us.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">1 November</div>
+          <div class="timeline-title">Our First Meet ✨</div>
+          <div class="timeline-desc">Finally meeting in person—every nervous second melted away the moment I saw you.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">14 November</div>
+          <div class="timeline-title">Our Gol-Dhana 💍</div>
+          <div class="timeline-desc">Officially sealing our promise surrounded by family, blessings, and endless smiles.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">17 November</div>
+          <div class="timeline-title">Ahmedabad Meet ❤️</div>
+          <div class="timeline-desc">Another unforgettable day together, creating memories I still replay with a smile.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Polaroid Memories Gallery -->
+    <section>
+      <div class="section-header">
+        <div class="section-tag">Snapshots of Us</div>
+        <h2 class="section-title">My Favorite Memories</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="polaroid" data-src="1000184633.jpg" data-caption="Where the journey began ✈️">
+          <img src="1000184633.jpg" alt="Airport memory together" />
+          <div class="polaroid-caption">Where it began ✈️</div>
+        </div>
+
+        <div class="polaroid" data-src="1000179279.jpg" data-caption="Our Gol-Dhana celebration 💍">
+          <img src="1000179279.jpg" alt="Full length Gol Dhana portrait" />
+          <div class="polaroid-caption">Gol-Dhana day 💍</div>
+        </div>
+
+        <div class="polaroid" data-src="1000179114.jpg" data-caption="ગોળ ધાણા — Officially ours ❤️">
+          <img src="1000179114.jpg" alt="Seated under Gol Dhana sign" />
+          <div class="polaroid-caption">Officially ours ❤️</div>
+        </div>
+
+        <div class="polaroid" data-src="1000179117.jpg" data-caption="My favorite place to lean 😊">
+          <img src="1000179117.jpg" alt="Playful shoulder lean candid" />
+          <div class="polaroid-caption">My safe place 😊</div>
+        </div>
+
+        <div class="polaroid" data-src="1000174418.jpg" data-caption="Hand in hand, always 💐">
+          <img src="1000174418.jpg" alt="Standing together holding bouquets" />
+          <div class="polaroid-caption">Hand in hand 💐</div>
+        </div>
+
+        <div class="polaroid" data-src="1000179121.jpg" data-caption="That million-dollar laugh ✨">
+          <img src="1000179121.jpg" alt="Smruti laughing candid" />
+          <div class="polaroid-caption">That laugh ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cake Question (Right Before the Letter) -->
+    <section>
+      <div class="cake-card">
+        <span class="cake-emoji">🎂</span>
+        <h2 class="cake-question">Will you share your birthday cake with me? 🍰</h2>
+        <p class="cake-sub">Choose wisely before unlocking your letter...</p>
+
+        <div class="cake-arena" id="cakeArena">
+          <button class="btn-yes" id="yesBtn">Yes ❤️</button>
+          <button class="btn-no" id="noBtn">No 😜</button>
+        </div>
+
+        <div class="cake-response" id="cakeResponse"></div>
+      </div>
+    </section>
+
+    <!-- Wax-Sealed Gujarati Letter -->
+    <section>
+      <div class="section-header">
+        <div class="section-tag">From My Heart to Yours</div>
+        <h2 class="section-title">A Special Note for You</h2>
+      </div>
+
+      <div class="envelope-wrapper">
+        <!-- Locked Envelope State -->
+        <div class="sealed-box" id="sealedBox">
+          <div class="wax-seal">❤️</div>
+          <h3 class="sealed-title">Tap to Break the Wax Seal</h3>
+          <p class="sealed-hint">Protected by our special 4-digit date 🔐</p>
+        </div>
+
+        <!-- Unlocked Gujarati Letter -->
+        <div class="letter-paper" id="letterPaper">
+          <div class="gujarati-letter">
+            <div class="salutation">મારી વ્હાલી સ્મૃતિ,</div>
+
+            <p>જન્મદિવસની ખૂબ ખૂબ શુભકામનાઓ! 🎉❤️</p>
+
+            <p>
+              તારી નાની-નાની વાતો, તારું ખડખડાટ હસવું અને તારી એ પ્યારી અદાઓ મારો આખો દિવસ બનાવી દે છે. ભલે ગમે તેટલો થાક્યો હોઉં, તારી સાથે થોડી વાર વાત કરી લઉં એટલે બધો જ થાક ઉતરી જાય છે અને મન ખીલી ઉઠે છે.
+            </p>
+
+            <p>
+              તું મારી જિંદગીનો એ હિસ્સો બની ગઈ છે જેના વગર હવે કશું જ વિચારી શકાતું નથી. મારા માટે તારી ખુશીથી વધીને બીજું કંઈ જ નથી.
+            </p>
+
+            <div class="gujarati-poem">
+              “નામ ભલે તારું ‘સ્મૃતિ’ હોય, પણ તું મારી આવનારી આખી જિંદગી છે,<br />
+              તું મળી છે ત્યારથી, મારા દરેક દિવસમાં એક અલગ જ તાજગી છે.” ✨❤️
+            </div>
+
+            <p>
+              આજે તારો દિવસ છે, એટલે મન ભરીને માણજે! હંમેશા આમ જ ખુશ રહેજે, ચમકતી રહેજે અને મને આમ જ પ્રેમથી હેરાન કરતી રહેજે 😉 તારી સાથેની આખી જિંદગીની સફર માટે હું ખૂબ જ ઉત્સાહિત છું!
+            </p>
+
+            <div class="gujarati-signoff">
+              ઘણા બધા પ્રેમ સાથે,
+              <strong>આનંદ ❤️</strong>
+            </div>
+          </div>
+
+          <!-- Mystery Gift Button at End of Letter -->
+          <div class="gift-section">
+            <button class="mystery-gift-btn" id="mysteryGiftBtn">
+              Tap to Claim Your Real Birthday Gift 🎁
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Crafted with endless love by <span>Anand</span> for <span>Smruti</span> ❤️
+    </footer>
+  </main>
+
+  <!-- PIN Keypad Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card">
+      <h3 class="modal-title">Enter Secret Passcode 🔐</h3>
+      <p class="modal-sub">Hint: Our Gol-Dhana date (DDMM)</p>
+
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+
+      <div class="pin-error" id="pinError"></div>
+
+      <div class="keypad" id="keypad">
+        <button class="key-btn" data-key="1">1</button>
+        <button class="key-btn" data-key="2">2</button>
+        <button class="key-btn" data-key="3">3</button>
+        <button class="key-btn" data-key="4">4</button>
+        <button class="key-btn" data-key="5">5</button>
+        <button class="key-btn" data-key="6">6</button>
+        <button class="key-btn" data-key="7">7</button>
+        <button class="key-btn" data-key="8">8</button>
+        <button class="key-btn" data-key="9">9</button>
+        <button class="key-btn action" data-action="clear">Clear</button>
+        <button class="key-btn" data-key="0">0</button>
+        <button class="key-btn action" data-action="back">⌫</button>
+      </div>
+
+      <button class="modal-close-link" id="closePinModal">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Mystery Gift Modal -->
+  <div class="modal-backdrop" id="giftModal">
+    <div class="modal-card">
+      <div style="font-size: 2.8rem; margin-bottom: 8px;">🎁💍</div>
+      <h3 class="modal-title">Error 404: Gift Not Found...</h3>
+      <p class="modal-sub" style="font-size: 1rem; color: var(--ink); line-height: 1.6; margin-top: 10px;">
+        Error 404: Gift not found... because you already got the best gift on <strong>November 14th (Me!)</strong> 😎💍
+      </p>
+      <button class="btn-yes" id="closeGiftModal" style="margin-top: 8px;">
+        Haha, Fair Enough! ❤️
+      </button>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Memory preview" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Floating Background Hearts
+    const bgHearts = document.getElementById('bgHearts');
+    const heartSymbols = ['❤', '♥', '✦', '💕'];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement('span');
+      span.className = 'bg-heart';
+      span.textContent = heartSymbols[i % heartSymbols.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.fontSize = (14 + Math.random() * 14) + 'px';
+      span.style.animationDuration = (11 + Math.random() * 12) + 's';
+      span.style.animationDelay = (-Math.random() * 15) + 's';
+      bgHearts.appendChild(span);
+    }
+
+    // 2. Heart Confetti Celebration Engine
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 65) {
+      const colors = ['#9e2a47', '#c84b68', '#c99649', '#f2849e', '#ffccd5'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 13,
+          vy: -Math.random() * 12 - 3,
+          size: 7 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 8,
+          life: 1
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.34;
+        p.rotation += p.vRot;
+        p.life -= 0.013;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.font = `${p.size * 1.6}px serif`;
+        ctx.fillText('❤', -p.size / 2, p.size / 2);
+        ctx.restore();
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+    animateConfetti();
+
+    // 3. Welcome Splash Screen
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    const openWishBtn = document.getElementById('openWishBtn');
+    openWishBtn.addEventListener('click', () => {
+      welcomeOverlay.classList.add('hidden');
+      launchConfetti(80);
+    });
+
+    // 4. Mobile-Friendly Runaway Cake Question
+    const cakeArena = document.getElementById('cakeArena');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const cakeResponse = document.getElementById('cakeResponse');
+    let noTries = 0;
+
+    function acceptCake() {
+      launchConfetti(75);
+      cakeResponse.textContent = 'I knew it! Smart choice 😌❤️ Saving a big slice for you!';
+      noBtn.style.display = 'none';
+    }
+
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      noTries++;
+
+      if (noTries >= 3) {
+        noBtn.textContent = 'Nice try, not an option! 😜';
+        noBtn.style.borderColor = '#c84b68';
+        noBtn.style.color = '#9e2a47';
+      }
+
+      if (noTries >= 6) {
+        noBtn.textContent = 'Okay fine, YES! ❤️';
+        noBtn.style.background = '#9e2a47';
+        noBtn.style.color = '#fff';
+        noBtn.onclick = acceptCake;
+        noBtn.ontouchstart = acceptCake;
+        return;
+      }
+
+      const arenaRect = cakeArena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const pad = 10;
+      const maxX = Math.max(pad, arenaRect.width - btnRect.width - pad);
+      const maxY = Math.max(pad, arenaRect.height - btnRect.height - pad);
+
+      const randX = pad + Math.random() * (maxX - pad);
+      const randY = pad + Math.random() * (maxY - pad);
+
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = randX + 'px';
+      noBtn.style.top = randY + 'px';
+    }
+
+    yesBtn.addEventListener('click', acceptCake);
+    noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+    noBtn.addEventListener('mouseenter', dodgeNoButton);
+    noBtn.addEventListener('click', dodgeNoButton);
+
+    // 5. PIN-Protected Envelope (PIN: 1411)
+    const CORRECT_PIN = '1411';
+    let enteredPin = '';
+
+    const sealedBox = document.getElementById('sealedBox');
+    const letterPaper = document.getElementById('letterPaper');
+    const pinModal = document.getElementById('pinModal');
+    const pinDots = document.querySelectorAll('#pinDots .pin-dot');
+    const pinDotsContainer = document.getElementById('pinDots');
+    const pinError = document.getElementById('pinError');
+    const closePinModal = document.getElementById('closePinModal');
+
+    function updatePinUI() {
+      pinDots.forEach((dot, idx) => {
+        dot.classList.toggle('filled', idx < enteredPin.length);
+      });
+    }
+
+    function handleDigit(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      pinError.textContent = '';
+      updatePinUI();
+
+      if (enteredPin.length === 4) {
+        if (enteredPin === CORRECT_PIN) {
+          setTimeout(() => {
+            pinModal.classList.remove('active');
+            sealedBox.style.display = 'none';
+            letterPaper.classList.add('unlocked');
+            launchConfetti(90);
+            letterPaper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 180);
+        } else {
+          pinDotsContainer.classList.add('shake');
+          pinError.textContent = 'Wrong PIN! Hint: 14 Nov (DDMM) 💕';
+          setTimeout(() => {
+            pinDotsContainer.classList.remove('shake');
+            enteredPin = '';
+            updatePinUI();
+          }, 550);
+        }
+      }
+    }
+
+    sealedBox.addEventListener('click', () => {
+      enteredPin = '';
+      pinError.textContent = '';
+      updatePinUI();
+      pinModal.classList.add('active');
+    });
+
+    closePinModal.addEventListener('click', () => {
+      pinModal.classList.remove('active');
+    });
+
+    document.getElementById('keypad').addEventListener('click', (e) => {
+      const btn = e.target.closest('.key-btn');
+      if (!btn) return;
+      if (btn.dataset.key !== undefined) {
+        handleDigit(btn.dataset.key);
+      } else if (btn.dataset.action === 'clear') {
+        enteredPin = '';
+        pinError.textContent = '';
+        updatePinUI();
+      } else if (btn.dataset.action === 'back') {
+        enteredPin = enteredPin.slice(0, -1);
+        updatePinUI();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!pinModal.classList.contains('active')) return;
+      if (e.key >= '0' && e.key <= '9') handleDigit(e.key);
+      if (e.key === 'Backspace') {
+        enteredPin = enteredPin.slice(0, -1);
+        updatePinUI();
+      }
+    });
+
+    // 6. Mystery Gift Pop-Up
+    const mysteryGiftBtn = document.getElementById('mysteryGiftBtn');
+    const giftModal = document.getElementById('giftModal');
+    const closeGiftModal = document.getElementById('closeGiftModal');
+
+    mysteryGiftBtn.addEventListener('click', () => {
+      giftModal.classList.add('active');
+    });
+
+    closeGiftModal.addEventListener('click', () => {
+      giftModal.classList.remove('active');
+      launchConfetti(70);
+    });
+
+    // 7. Photo Lightbox
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    document.querySelectorAll('.polaroid').forEach(card => {
+      card.addEventListener('click', () => {
+        lightboxImg.src = card.dataset.src;
+        lightboxCaption.textContent = card.dataset.caption;
+        lightboxModal.classList.add('active');
+      });
+    });
+
+    lightboxModal.addEventListener('click', () => {
+      lightboxModal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
